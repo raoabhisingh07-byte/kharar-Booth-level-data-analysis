@@ -31,7 +31,6 @@
     }
     .container { max-width: 1360px; margin: 0 auto; }
 
-    /* Header & Breadcrumb */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -65,7 +64,7 @@
       border: 1px solid var(--border);
       padding: 10px 14px;
       border-radius: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 0.9rem;
     }
     .crumb { color: var(--accent); cursor: pointer; font-weight: 600; }
@@ -78,10 +77,25 @@
       border-left: 4px solid var(--accent);
       padding: 10px 14px;
       border-radius: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       font-size: 0.86rem;
       color: var(--muted);
     }
+
+    .mapper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+    .mapper-bar label { color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .mapper-bar select { padding: 5px 8px; font-size: 0.82rem; }
 
     .section-title {
       font-size: 0.82rem;
@@ -103,7 +117,6 @@
       font-weight: 800;
     }
 
-    /* Layout Grids */
     .map-and-wards {
       display: grid;
       grid-template-columns: 1.05fr 1.25fr;
@@ -120,7 +133,6 @@
     }
     .box h3, .box h4 { font-size: 1rem; margin-bottom: 10px; }
 
-    /* Interactive SVG Ward Map */
     .map-wrapper {
       position: relative;
       background: #0f172a;
@@ -139,14 +151,10 @@
       stroke: #0b1120;
       stroke-width: 2.2;
       cursor: pointer;
-      transition: opacity 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+      transition: opacity 0.15s ease, stroke 0.15s ease;
       opacity: 0.88;
     }
-    .ward-poly:hover {
-      opacity: 1;
-      stroke: #ffffff;
-      stroke-width: 3;
-    }
+    .ward-poly:hover { opacity: 1; stroke: #ffffff; stroke-width: 3; }
     .ward-poly.active {
       opacity: 1;
       stroke: #38bdf8;
@@ -173,10 +181,9 @@
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
-    /* Ward Selector Cards */
     .ward-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 10px;
       max-height: 495px;
       overflow-y: auto;
@@ -208,7 +215,6 @@
       background: rgba(255,255,255,0.08);
     }
 
-    /* Level 2: Ward Panel */
     .cascade-section {
       display: none;
       margin-top: 24px;
@@ -240,45 +246,25 @@
     }
     @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
 
-    /* Booth Selector Grid (Cascades when a Ward is clicked) */
-    .booth-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
+    .ward-booth-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
       margin-top: 12px;
     }
-    .booth-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .booth-card:hover { background: var(--card-hover); border-color: var(--accent); }
-    .booth-card.active {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.14);
-      box-shadow: 0 0 0 1px var(--green);
-    }
-    .booth-card .b-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .booth-card .b-name {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 4px 0 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .ward-booth-picker select {
+      min-width: 280px;
+      background: var(--card);
+      border-color: var(--accent);
+      font-weight: 600;
     }
 
-    /* Level 3: Booth Declaration Box */
     .declaration-card {
       background: linear-gradient(145deg, #1e293b, #0f172a);
       border: 1px solid var(--green);
@@ -329,25 +315,50 @@
   <header>
     <div>
       <h1>Kharar Wards &amp; Booth-Level Electoral Dashboard</h1>
-      <p>Interactive Ward Map • 2012–2022 Transition Graph • Cascading Ward → Booth Declaration</p>
+      <p>Interactive Ward Map • 2012–2022 Transition Graph • Cascading Ward → Booth Dropdown</p>
     </div>
     <div class="controls">
-      <label for="sheetSelect" style="font-size:0.84rem;color:var(--muted);">Election Year:</label>
+      <label for="sheetSelect" style="font-size:0.84rem;color:var(--muted);">Election:</label>
       <select id="sheetSelect"></select>
-      <button id="resetBtn" type="button">Reset to All Wards</button>
+
+      <label for="topWardSelect" style="font-size:0.84rem;color:var(--muted);">Ward:</label>
+      <select id="topWardSelect"></select>
+
+      <!-- Booth Dropdown only enabled/shown once a Ward is selected -->
+      <span id="topBoothControl" style="display:none;align-items:center;gap:6px;">
+        <label for="topBoothSelect" style="font-size:0.84rem;color:var(--accent);font-weight:600;">Booth:</label>
+        <select id="topBoothSelect"></select>
+      </span>
+
+      <button id="resetBtn" type="button">All Wards</button>
       <input type="file" id="manualFile" accept=".xlsx,.xls" title="Optional local Excel override" />
     </div>
   </header>
 
-  <!-- Live Cascading Breadcrumb -->
   <div class="breadcrumb" id="breadcrumb">
     <span class="crumb current">Kharar Constituency (All Wards)</span>
   </div>
 
   <div id="statusBar" class="status-bar">Loading <strong>Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx</strong>...</div>
 
-  <!-- STEP 1: KHARAR ALL WARDS MAP + WARD SELECTOR -->
-  <div class="section-title"><span class="step-pill">STEP 1</span> Select a Kharar Ward on the Map or List</div>
+  <div class="mapper-bar" id="mapperBar" style="display:none;">
+    <div>
+      <label for="mapWardCol">Ward / Area Column:</label>
+      <select id="mapWardCol"></select>
+    </div>
+    <div>
+      <label for="mapBoothCol">Booth No. Column:</label>
+      <select id="mapBoothCol"></select>
+    </div>
+    <div>
+      <label for="mapStationCol">Station / Locality Column:</label>
+      <select id="mapStationCol"></select>
+    </div>
+    <span id="detectedColsBadge" class="badge"></span>
+  </div>
+
+  <!-- FRONT PAGE (STEP 1): KHARAR ALL WARDS MAP + WARD SELECTOR (NO BOOTHS ON FRONT PAGE) -->
+  <div class="section-title"><span class="step-pill">STEP 1</span> Select a Kharar Ward on the Map, Dropdown, or Card</div>
   <div class="map-and-wards">
     <div class="box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -355,7 +366,7 @@
         <span class="badge" id="mapYearBadge">2022</span>
       </div>
       <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-        Click any ward polygon to inspect its voting pattern, 2012–2022 transition trend, and individual polling booths.
+        Click any ward polygon to inspect its voting pattern, 2012–2022 transition trend, and open its booth dropdown.
       </p>
       <div class="map-wrapper">
         <svg id="khararWardMap" viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -372,7 +383,7 @@
     </div>
   </div>
 
-  <!-- OVERALL / WARD TRANSITION GRAPH (2012 -> 2017 -> 2022) -->
+  <!-- MULTI-ELECTION TRANSITION GRAPH (2012 -> 2017 -> 2022) -->
   <div class="section-title"><span class="step-pill">TRANSITION</span> Multi-Election Party Vote Share Transition (2012 → 2017 → 2022)</div>
   <div class="two-col">
     <div class="box">
@@ -380,7 +391,7 @@
       <canvas id="transitionChart" height="205"></canvas>
     </div>
     <div class="box">
-      <h4 id="swingTableTitle">Election-to-Election Winner &amp; Swing Summary</h4>
+      <h4 id="swingTableTitle">Election-to-Election Winner &amp; Margin Summary</h4>
       <table>
         <thead>
           <tr>
@@ -396,7 +407,7 @@
     </div>
   </div>
 
-  <!-- STEP 2: SELECTED WARD VOTING PATTERN & OPEN BOOTHS -->
+  <!-- STEP 2: SELECTED WARD VOTING PATTERN & BOOTH DROPDOWN -->
   <div id="wardCascadeSection" class="cascade-section">
     <div class="section-title"><span class="step-pill">STEP 2</span> <span id="wardSectionHeading">Selected Ward Voting Pattern</span></div>
 
@@ -423,16 +434,16 @@
       </div>
     </div>
 
-    <!-- OPEN BOOTHS INSIDE SELECTED WARD -->
-    <div class="box">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h4 style="margin:0;" id="boothListTitle">Polling Booths in This Ward (Click a Booth to Open Full Declaration)</h4>
-          <p style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Every booth below belongs to the selected ward. Click any booth card to declare its complete result.</p>
-        </div>
-        <input type="text" id="boothSearch" placeholder="Filter booth no. or station..." style="background:var(--bg);color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:8px;font-size:0.84rem;" />
+    <!-- BOOTH DROPDOWN INSIDE SELECTED WARD -->
+    <div class="ward-booth-picker">
+      <div>
+        <h4 style="margin:0;color:var(--accent);" id="wardBoothDropdownHeading">Select a Polling Booth in This Ward</h4>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Booths are nested inside each ward. Choose a booth from the dropdown to declare its complete result.</p>
       </div>
-      <div class="booth-grid" id="boothGrid"></div>
+      <div>
+        <label for="wardBoothSelect" style="font-size:0.84rem;color:var(--muted);margin-right:8px;">Ward Booths:</label>
+        <select id="wardBoothSelect"></select>
+      </div>
     </div>
   </div>
 
@@ -444,9 +455,11 @@
 </div>
 
 <script>
-  const EXCEL_FILE = './Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx';
+  const EXCEL_CANDIDATES = [
+    './Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx',
+    'Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx'
+  ];
 
-  // Consistent party colors for Map & Charts
   const PARTY_COLORS = {
     'AAP': '#38bdf8',
     'INC': '#22c55e',
@@ -459,9 +472,9 @@
   const FALLBACK_PALETTE = ['#38bdf8', '#22c55e', '#f59e0b', '#f97316', '#a855f7', '#ec4899', '#14b8a6', '#eab308'];
 
   let workbook = null;
-  let parsedSheets = {}; // { sheetName: { rows, schema } }
+  let parsedSheets = {};
   let activeSheet = '';
-  let selectedWard = null; // null = All Kharar, or exact ward string
+  let selectedWard = null;
   let selectedBoothKey = null;
 
   let transitionChartInst = null;
@@ -469,6 +482,10 @@
 
   const statusBar = document.getElementById('statusBar');
   const sheetSelect = document.getElementById('sheetSelect');
+  const topWardSelect = document.getElementById('topWardSelect');
+  const topBoothControl = document.getElementById('topBoothControl');
+  const topBoothSelect = document.getElementById('topBoothSelect');
+  const wardBoothSelect = document.getElementById('wardBoothSelect');
 
   function getPartyColor(name, idx = 0) {
     const upper = String(name).toUpperCase();
@@ -479,14 +496,16 @@
   }
 
   async function init() {
-    try {
-      const res = await fetch(EXCEL_FILE);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = await res.arrayBuffer();
-      processWorkbook(buf, 'Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx');
-    } catch (err) {
-      statusBar.innerHTML = `Could not auto-load <code>${EXCEL_FILE}</code> (${err.message}). Use <strong>Choose File</strong> above or enable GitHub Pages.`;
+    for (const url of EXCEL_CANDIDATES) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const buf = await res.arrayBuffer();
+        processWorkbook(buf, 'Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx');
+        return;
+      } catch (e) {}
     }
+    statusBar.innerHTML = `Could not auto-fetch <code>Kharar_Elections_Booth_Grading_2012_2017_2022.xlsx</code>. Select it using <strong>Choose File</strong> above.`;
   }
 
   document.getElementById('manualFile').addEventListener('change', (e) => {
@@ -505,19 +524,90 @@
 
   sheetSelect.addEventListener('change', (e) => {
     activeSheet = e.target.value;
-    // Keep selectedWard and selectedBoothKey if they exist in the newly chosen election year!
+    syncMapperDropdowns();
     refreshAll();
   });
 
-  function detectSchema(rows) {
-    if (!rows.length) return {};
-    const keys = Object.keys(rows[0]);
-    const findKey = (patterns) => keys.find(k => patterns.some(p => p.test(k.trim())));
+  topWardSelect.addEventListener('change', (e) => {
+    const val = e.target.value;
+    selectWard(val === '__ALL__' ? null : val);
+  });
 
-    const wardKey = findKey([/^ward/i, /ward.*no/i, /ward.*name/i, /zone/i, /sector/i, /circle/i, /area.*type/i]);
-    const boothNoKey = findKey([/booth.*no/i, /polling.*no/i, /^booth$/i, /ps.*no/i, /part.*no/i, /sr/i]);
-    const boothNameKey = findKey([/booth.*name/i, /polling.*station/i, /location/i, /locality/i, /building/i, /village/i]);
-    const gradeKey = findKey([/grade/i, /category/i, /status/i, /remark/i]);
+  topBoothSelect.addEventListener('change', (e) => {
+    const val = e.target.value;
+    selectBooth(val === '__NONE__' ? null : val);
+  });
+
+  wardBoothSelect.addEventListener('change', (e) => {
+    const val = e.target.value;
+    selectBooth(val === '__NONE__' ? null : val);
+  });
+
+  function extractCleanTableFromSheet(ws) {
+    const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+    if (!matrix.length) return { headers: [], rows: [] };
+
+    let headerRowIdx = 0;
+    let bestScore = -1;
+
+    for (let r = 0; r < Math.min(15, matrix.length); r++) {
+      const row = matrix[r];
+      const nonEmpty = row.filter(c => String(c).trim() !== '');
+      if (nonEmpty.length < 3) continue;
+      const textCells = nonEmpty.filter(c => isNaN(Number(String(c).trim())));
+      const keywordBoost = nonEmpty.some(c => /booth|ward|party|aap|inc|sad|bjp|vote|grade|station|candidate/i.test(String(c))) ? 10 : 0;
+      const score = textCells.length + keywordBoost;
+      if (score > bestScore) {
+        bestScore = score;
+        headerRowIdx = r;
+      }
+    }
+
+    const rawHeaders = matrix[headerRowIdx].map((h, idx) => {
+      const clean = String(h ?? '').replace(/\s+/g, ' ').trim();
+      return clean || `Column_${idx + 1}`;
+    });
+
+    const seen = {};
+    const headers = rawHeaders.map(h => {
+      if (!seen[h]) { seen[h] = 1; return h; }
+      seen[h] += 1;
+      return `${h}_${seen[h]}`;
+    });
+
+    const rows = [];
+    for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+      const arr = matrix[r];
+      const obj = {};
+      let hasData = false;
+      headers.forEach((h, idx) => {
+        const val = arr[idx] !== undefined ? arr[idx] : '';
+        obj[h] = val;
+        if (String(val).trim() !== '') hasData = true;
+      });
+      const firstTwoText = `${obj[headers[0]]} ${obj[headers[1]] || ''}`.toLowerCase();
+      if (hasData && !/\b(grand total|total votes)\b/.test(firstTwoText)) {
+        rows.push(obj);
+      }
+    }
+
+    return { headers, rows };
+  }
+
+  function detectSchema(headers, rows) {
+    if (!rows.length) return {};
+    const findKey = (patterns) => headers.find(k => patterns.some(p => p.test(k.trim())));
+
+    const wardKey = findKey([
+      /^ward/i, /ward.*no/i, /ward.*name/i, /mc.*ward/i, /zone/i, /sector/i, /circle/i, /locality/i, /area/i, /urban.*rural/i
+    ]);
+    const boothNoKey = findKey([
+      /booth.*no/i, /polling.*no/i, /^booth$/i, /ps.*no/i, /part.*no/i, /station.*no/i, /^sr/i, /^no\.?$/i
+    ]) || headers[0];
+    const boothNameKey = findKey([
+      /booth.*name/i, /polling.*station/i, /station.*name/i, /building/i, /location/i, /village/i, /address/i
+    ]);
+    const gradeKey = findKey([/grade/i, /grading/i, /category/i, /status/i, /remark/i]);
     const totalKey = findKey([/total.*vote/i, /valid.*vote/i, /polled/i, /^total$/i]);
 
     const candidateCol = findKey([/^candidate/i]);
@@ -525,22 +615,25 @@
     const votesCol = findKey([/^votes$/i, /votes.*polled/i]);
 
     const ignoreCols = new Set([wardKey, boothNoKey, boothNameKey, gradeKey, totalKey, candidateCol, partyCol, votesCol].filter(Boolean));
-    const nonVotePatterns = [/elector/i, /voter/i, /margin/i, /percent/i, /%/i, /share/i, /turnout/i, /year/i, /ac_/i, /serial/i, /id$/i, /grade/i, /rank/i, /winner/i];
+    const nonVotePatterns = [/elector/i, /voter/i, /margin/i, /percent/i, /%/i, /share/i, /turnout/i, /ac_/i, /serial/i, /id$/i, /grade/i, /rank/i, /winner/i];
 
-    const partyColumns = keys.filter(k => {
+    const partyColumns = headers.filter(k => {
       if (ignoreCols.has(k)) return false;
       if (nonVotePatterns.some(p => p.test(k))) return false;
-      const numericCount = rows.slice(0, 30).filter(r => typeof r[k] === 'number' || (!isNaN(parseFloat(r[k])) && isFinite(r[k]))).length;
+      const numericCount = rows.slice(0, 35).filter(r => {
+        const raw = String(r[k] ?? '').replace(/,/g, '').trim();
+        return raw !== '' && !isNaN(Number(raw));
+      }).length;
       return numericCount >= Math.min(2, rows.length);
     });
 
     return {
-      keys,
-      wardKey,
-      boothNoKey: boothNoKey || keys[0],
-      boothNameKey,
-      gradeKey,
-      totalKey,
+      headers,
+      wardKey: wardKey || '',
+      boothNoKey,
+      boothNameKey: boothNameKey || '',
+      gradeKey: gradeKey || '',
+      totalKey: totalKey || '',
       isNormalized: Boolean((candidateCol || partyCol) && votesCol),
       candidateCol,
       partyCol,
@@ -554,17 +647,31 @@
     parsedSheets = {};
 
     workbook.SheetNames.forEach(name => {
-      const raw = XLSX.utils.sheet_to_json(workbook.Sheets[name], { defval: '' });
-      const rows = raw.filter(r => Object.values(r).some(v => v !== ''));
-      if (rows.length) {
-        parsedSheets[name] = { rows, schema: detectSchema(rows) };
+      const { headers, rows } = extractCleanTableFromSheet(workbook.Sheets[name]);
+      if (rows.length > 0) {
+        const schema = detectSchema(headers, rows);
+        if (schema.partyColumns.length > 0 || schema.isNormalized) {
+          parsedSheets[name] = { rows, schema, headers };
+        }
       }
     });
 
-    const validSheets = Object.keys(parsedSheets);
-    // Default to most recent election sheet (e.g., 2022 if present)
-    const defaultSheet = validSheets.find(s => /2022/.test(s)) || validSheets[validSheets.length - 1] || validSheets[0];
+    if (Object.keys(parsedSheets).length === 0) {
+      workbook.SheetNames.forEach(name => {
+        const { headers, rows } = extractCleanTableFromSheet(workbook.Sheets[name]);
+        if (rows.length > 0) {
+          parsedSheets[name] = { rows, schema: detectSchema(headers, rows), headers };
+        }
+      });
+    }
 
+    const validSheets = Object.keys(parsedSheets);
+    if (!validSheets.length) {
+      statusBar.innerHTML = `<strong>Warning:</strong> No tabular rows were detected in the workbook.`;
+      return;
+    }
+
+    const defaultSheet = validSheets.find(s => /2022/.test(s)) || validSheets[validSheets.length - 1];
     sheetSelect.innerHTML = validSheets
       .map(name => `<option value="${name}" ${name === defaultSheet ? 'selected' : ''}>${name}</option>`)
       .join('');
@@ -573,15 +680,64 @@
     selectedWard = null;
     selectedBoothKey = null;
 
-    statusBar.innerHTML = `Loaded <strong>${fileName}</strong> • Elections available: <strong>${validSheets.join(' → ')}</strong>`;
+    syncMapperDropdowns();
     refreshAll();
   }
 
+  function syncMapperDropdowns() {
+    const sheetObj = parsedSheets[activeSheet];
+    if (!sheetObj) return;
+    const { headers, schema } = sheetObj;
+    const mapperBar = document.getElementById('mapperBar');
+    mapperBar.style.display = 'flex';
+
+    const buildOpts = (selectedVal, allowNone = false) => {
+      let opts = allowNone ? `<option value="">(None / Group All)</option>` : '';
+      opts += headers.map(h => `<option value="${h}" ${h === selectedVal ? 'selected' : ''}>${h}</option>`).join('');
+      return opts;
+    };
+
+    const wSel = document.getElementById('mapWardCol');
+    const bSel = document.getElementById('mapBoothCol');
+    const sSel = document.getElementById('mapStationCol');
+
+    wSel.innerHTML = buildOpts(schema.wardKey, true);
+    bSel.innerHTML = buildOpts(schema.boothNoKey, false);
+    sSel.innerHTML = buildOpts(schema.boothNameKey, true);
+
+    wSel.onchange = () => {
+      schema.wardKey = wSel.value;
+      schema.partyColumns = detectSchema(headers, sheetObj.rows).partyColumns.filter(c => c !== wSel.value && c !== bSel.value && c !== sSel.value);
+      selectedWard = null;
+      selectedBoothKey = null;
+      refreshAll();
+    };
+    bSel.onchange = () => {
+      schema.boothNoKey = bSel.value;
+      selectedBoothKey = null;
+      refreshAll();
+    };
+    sSel.onchange = () => {
+      schema.boothNameKey = sSel.value;
+      refreshAll();
+    };
+
+    document.getElementById('detectedColsBadge').textContent = `${schema.partyColumns.length} Vote Columns Detected`;
+    statusBar.innerHTML = `Loaded <strong>${sheetObj.rows.length} rows</strong> from sheet <strong>${activeSheet}</strong> • Detected Party/Candidate columns: <strong>${schema.partyColumns.slice(0, 6).join(', ')}${schema.partyColumns.length > 6 ? '...' : ''}</strong>`;
+  }
+
+  function parseNumeric(val) {
+    if (typeof val === 'number') return val;
+    const cleaned = String(val ?? '').replace(/,/g, '').trim();
+    const num = Number(cleaned);
+    return isNaN(num) ? 0 : num;
+  }
+
   function getWardValue(row, schema) {
-    if (schema.wardKey && row[schema.wardKey] !== '') {
+    if (schema.wardKey && String(row[schema.wardKey] ?? '').trim() !== '') {
       return String(row[schema.wardKey]).trim();
     }
-    return 'Kharar General';
+    return 'All Kharar Booths';
   }
 
   function formatWardTitle(w) {
@@ -589,7 +745,6 @@
     return /^\d+$/.test(w) ? `Ward ${w}` : w;
   }
 
-  // Normalize rows of a sheet into clean booth objects
   function extractBooths(sheetName, wardFilter = null) {
     const sheetObj = parsedSheets[sheetName];
     if (!sheetObj) return [];
@@ -613,7 +768,7 @@
         let total = 0, winner = 'N/A', maxV = -1, secondV = 0;
         entries.forEach(e => {
           const label = [e[schema.candidateCol], e[schema.partyCol]].filter(Boolean).join(' — ') || 'Unknown';
-          const v = Number(e[schema.votesCol]) || 0;
+          const v = parseNumeric(e[schema.votesCol]);
           breakdown[label] = (breakdown[label] || 0) + v;
           total += v;
         });
@@ -642,14 +797,15 @@
         const breakdown = {};
         let rowSum = 0;
         schema.partyColumns.forEach(col => {
-          const v = Number(r[col]) || 0;
+          const v = parseNumeric(r[col]);
           breakdown[col] = v;
           rowSum += v;
         });
         const sorted = Object.entries(breakdown).sort((a, b) => b[1] - a[1]);
         const winner = sorted[0] && sorted[0][1] > 0 ? sorted[0][0] : 'N/A';
         const margin = sorted[0] ? sorted[0][1] - (sorted[1] ? sorted[1][1] : 0) : 0;
-        const total = schema.totalKey && Number(r[schema.totalKey]) ? Number(r[schema.totalKey]) : rowSum;
+        const explicitTotal = schema.totalKey ? parseNumeric(r[schema.totalKey]) : 0;
+        const total = explicitTotal > 0 ? explicitTotal : rowSum;
 
         booths.push({
           key,
@@ -699,6 +855,7 @@
     if (selectedWard) {
       renderSelectedWardSection();
     } else {
+      topBoothControl.style.display = 'none';
       document.getElementById('wardCascadeSection').classList.remove('visible');
       document.getElementById('boothCascadeSection').classList.remove('visible');
     }
@@ -717,7 +874,6 @@
     bc.innerHTML = html;
   }
 
-  // STEP 1: Render Interactive Kharar Wards Map + Ward Cards
   function renderWardsAndMap() {
     const allBooths = extractBooths(activeSheet, null);
     const wardGroups = new Map();
@@ -735,11 +891,14 @@
       return { ward: w, booths: bList, agg, leader };
     });
 
+    // Keep top Ward Dropdown in sync
+    topWardSelect.innerHTML = `<option value="__ALL__">All Kharar Wards (${wards.length})</option>` +
+      wardSummaries.map(w => `<option value="${w.ward.replace(/"/g, '&quot;')}" ${selectedWard === w.ward ? 'selected' : ''}>${formatWardTitle(w.ward)} (${w.booths.length} booths)</option>`).join('');
+
     renderSvgWardMap(wardSummaries);
     renderWardCards(wardSummaries);
   }
 
-  // Dynamic Voronoi / Geographic-Cluster Hex-Polygon Map of Kharar Wards
   function renderSvgWardMap(wardSummaries) {
     const svg = document.getElementById('khararWardMap');
     const legendEl = document.getElementById('mapLegend');
@@ -750,8 +909,7 @@
       return;
     }
 
-    // Arrange wards in a radial municipal town layout (central core wards + surrounding outer wards)
-    const W = 620, H = 440, cx = W / 2, cy = H / 2;
+    const W = 620, H = 440;
     const cols = Math.ceil(Math.sqrt(n * 1.35));
     const rows = Math.ceil(n / cols);
     const cellW = (W - 50) / cols;
@@ -763,14 +921,12 @@
     wardSummaries.forEach((item, idx) => {
       const r = Math.floor(idx / cols);
       const c = idx % cols;
-      // Stagger odd rows like a hex/district map so wards interlock organically
       const offsetX = (r % 2 === 1) ? cellW * 0.22 : -cellW * 0.1;
       const x = 32 + c * cellW + offsetX;
       const y = 22 + r * cellH;
       const w = cellW - 8;
       const h = cellH - 8;
 
-      // Create slightly organic municipal ward polygon vertices
       const jitter = ((idx * 7) % 5) - 2;
       const pts = [
         `${(x + 6).toFixed(1)},${(y + jitter).toFixed(1)}`,
@@ -785,7 +941,7 @@
       if (item.leader !== 'N/A') activeParties.add(item.leader);
 
       const isSelected = selectedWard === item.ward;
-      const shortLabel = /^\d+$/.test(item.ward) ? `W-${item.ward}` : item.ward.slice(0, 10);
+      const shortLabel = /^\d+$/.test(item.ward) ? `W-${item.ward}` : item.ward.slice(0, 12);
 
       polysHtml += `
         <g onclick="selectWard('${item.ward.replace(/'/g, "\\'")}')">
@@ -840,7 +996,6 @@
     }
   }
 
-  // MULTI-ELECTION TRANSITION GRAPH (2012 -> 2017 -> 2022)
   function renderTransitionSection() {
     const sheetNames = Object.keys(parsedSheets);
     const scopeTitle = selectedWard ? formatWardTitle(selectedWard) : 'All Kharar Wards';
@@ -899,7 +1054,6 @@
       }
     });
 
-    // Render Transition Summary Table
     const tbody = document.getElementById('transitionTableBody');
     tbody.innerHTML = sheetStats.map(st => {
       const top = st.agg.sortedParties[0] || ['N/A', 0];
@@ -918,7 +1072,6 @@
     }).join('');
   }
 
-  // STEP 2: SELECTED WARD VOTING PATTERN & BOOTHS LIST
   function renderSelectedWardSection() {
     const section = document.getElementById('wardCascadeSection');
     section.classList.add('visible');
@@ -927,8 +1080,8 @@
     const agg = aggregateBooths(booths);
     const wardTitle = formatWardTitle(selectedWard);
 
-    document.getElementById('wardSectionHeading').textContent = `${wardTitle} (${activeSheet}) — Voting Pattern & Open Polling Booths`;
-    document.getElementById('boothListTitle').textContent = `${wardTitle} Polling Booths (${booths.length} Booths) — Click Any Booth for Full Declaration`;
+    document.getElementById('wardSectionHeading').textContent = `${wardTitle} (${activeSheet}) — Voting Pattern & Booth Dropdown`;
+    document.getElementById('wardBoothDropdownHeading').textContent = `${wardTitle} — Select Booth (${booths.length} Booths Available)`;
 
     const top = agg.sortedParties[0] || ['N/A', 0];
     const second = agg.sortedParties[1] || ['N/A', 0];
@@ -936,12 +1089,11 @@
 
     document.getElementById('wardKpiGrid').innerHTML = `
       <div class="kpi"><div class="label">Selected Ward</div><div class="val" style="color:var(--accent);">${wardTitle}</div></div>
-      <div class="kpi"><div class="label">Total Booths in Ward</div><div class="val">${booths.length}</div></div>
+      <div class="kpi"><div class="label">Booths in Ward</div><div class="val">${booths.length}</div></div>
       <div class="kpi"><div class="label">Total Votes Polled (${activeSheet})</div><div class="val">${agg.totalVotes.toLocaleString()}</div></div>
       <div class="kpi"><div class="label">Ward Winner &amp; Margin</div><div class="val" style="color:var(--green);font-size:1.1rem;">${top[0]} (+${margin.toLocaleString()})</div></div>
     `;
 
-    // Ward Candidate/Party Table
     document.getElementById('wardCandidateTbody').innerHTML = agg.sortedParties.map(([party, votes], idx) => {
       const pct = agg.totalVotes ? ((votes / agg.totalVotes) * 100).toFixed(2) : '0.00';
       const color = getPartyColor(party, idx);
@@ -955,7 +1107,6 @@
       `;
     }).join('');
 
-    // Ward Bar Chart
     const top8 = agg.sortedParties.slice(0, 8);
     const bCtx = document.getElementById('wardBarChart');
     if (wardBarChartInst) wardBarChartInst.destroy();
@@ -980,8 +1131,17 @@
       }
     });
 
+    // Populate Booth Dropdowns (both inside Ward section and in top header bar)
     window._wardBooths = booths;
-    renderBoothCards(booths);
+    const boothOptionsHtml = `<option value="__NONE__">-- Choose a Booth in ${wardTitle} --</option>` +
+      booths.map(b => {
+        const label = `Booth #${b.boothNo}${b.boothName ? ' — ' + b.boothName : ''} (Lead: ${b.winner})`;
+        return `<option value="${b.key.replace(/"/g, '&quot;')}" ${selectedBoothKey === b.key ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+
+    wardBoothSelect.innerHTML = boothOptionsHtml;
+    topBoothSelect.innerHTML = boothOptionsHtml;
+    topBoothControl.style.display = 'inline-flex';
 
     if (selectedBoothKey) {
       const stillExists = booths.find(b => b.key === selectedBoothKey);
@@ -990,154 +1150,19 @@
       } else {
         document.getElementById('boothCascadeSection').classList.remove('visible');
       }
+    } else {
+      document.getElementById('boothCascadeSection').classList.remove('visible');
     }
   }
-
-  function renderBoothCards(booths) {
-    const grid = document.getElementById('boothGrid');
-    const q = document.getElementById('boothSearch').value.toLowerCase().trim();
-
-    const filtered = booths.filter(b =>
-      b.boothNo.toLowerCase().includes(q) ||
-      b.boothName.toLowerCase().includes(q) ||
-      b.winner.toLowerCase().includes(q) ||
-      b.grade.toLowerCase().includes(q)
-    );
-
-    grid.innerHTML = filtered.map(b => {
-      const isSelected = selectedBoothKey === b.key;
-      const winColor = getPartyColor(b.winner);
-      return `
-        <div class="booth-card ${isSelected ? 'active' : ''}" onclick="selectBooth('${b.key.replace(/'/g, "\\'")}')">
-          <div class="b-top">
-            <span>Booth #${b.boothNo}</span>
-            ${b.grade ? `<span class="badge">${b.grade}</span>` : ''}
-          </div>
-          <div class="b-name">${b.boothName || 'Polling Station ' + b.boothNo}</div>
-          <div style="font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;">
-            <span style="color:${winColor};font-weight:700;">Lead: ${b.winner}</span>
-            <span style="color:var(--muted);">${b.total.toLocaleString()} votes</span>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  document.getElementById('boothSearch').addEventListener('input', () => {
-    if (window._wardBooths) renderBoothCards(window._wardBooths);
-  });
 
   function selectBooth(boothKey) {
     selectedBoothKey = boothKey;
     updateBreadcrumb();
+    if (!boothKey) {
+      document.getElementById('boothCascadeSection').classList.remove('visible');
+      return;
+    }
     if (window._wardBooths) {
-      renderBoothCards(window._wardBooths);
       const found = window._wardBooths.find(b => b.key === boothKey);
       if (found) {
-        renderBoothDeclaration(found);
-        document.getElementById('boothCascadeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  }
-
-  // STEP 3: FULL BOOTH & WARD ELECTORAL DECLARATION FOR SELECTED ELECTION
-  function renderBoothDeclaration(booth) {
-    const section = document.getElementById('boothCascadeSection');
-    const box = document.getElementById('boothDeclarationBox');
-    section.classList.add('visible');
-
-    const sortedCandidates = Object.entries(booth.breakdown).sort((a, b) => b[1] - a[1]);
-    const wardTitle = formatWardTitle(booth.ward);
-
-    // Cross-election history for this exact booth number
-    const sheetNames = Object.keys(parsedSheets);
-    const boothHistoryRows = sheetNames.map(sName => {
-      const sBooths = extractBooths(sName, null);
-      const match = sBooths.find(x => x.boothNo === booth.boothNo);
-      if (!match) return `<tr><td>${sName}</td><td colspan="4" style="color:var(--muted);">Booth #${booth.boothNo} not listed in ${sName}</td></tr>`;
-      const topEntry = Object.entries(match.breakdown).sort((a, b) => b[1] - a[1])[0] || ['N/A', 0];
-      const pct = match.total ? ((topEntry[1] / match.total) * 100).toFixed(1) : '0.0';
-      return `
-        <tr>
-          <td><strong>${sName}</strong></td>
-          <td style="color:${getPartyColor(match.winner)};font-weight:700;">${match.winner}</td>
-          <td>${topEntry[1].toLocaleString()} (${pct}%)</td>
-          <td>+${match.margin.toLocaleString()}</td>
-          <td>${match.grade || '—'}</td>
-        </tr>
-      `;
-    }).join('');
-
-    // Any extra metadata columns in the Excel row (Electors, Turnout, Remarks, etc.)
-    const extraMeta = Object.entries(booth.rawRow || {})
-      .filter(([k, v]) => v !== '' && !(k in booth.breakdown))
-      .map(([k, v]) => `<span class="badge" style="background:rgba(255,255,255,0.07);color:var(--text);"><strong>${k}:</strong> ${v}</span>`)
-      .join(' ');
-
-    box.innerHTML = `
-      <div class="decl-header">
-        <div>
-          <span class="badge" style="margin-bottom:6px;">OFFICIAL BOOTH DECLARATION • ${activeSheet}</span>
-          <h3 style="font-size:1.25rem;margin-top:4px;">Booth #${booth.boothNo} — ${booth.boothName || 'Polling Station'}</h3>
-          <p style="color:var(--muted);font-size:0.86rem;">Parent Ward: <strong style="color:var(--accent);">${wardTitle}</strong> • Total Valid Votes: <strong>${booth.total.toLocaleString()}</strong> • Booth Winner: <strong style="color:var(--green);">${booth.winner} (+${booth.margin.toLocaleString()})</strong></p>
-        </div>
-        ${booth.grade ? `<div style="text-align:right;"><div style="font-size:0.75rem;color:var(--muted);">BOOTH GRADE</div><div style="font-size:1.3rem;font-weight:800;color:var(--amber);">${booth.grade}</div></div>` : ''}
-      </div>
-
-      ${extraMeta ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">${extraMeta}</div>` : ''}
-
-      <div class="two-col" style="margin-bottom:0;">
-        <div>
-          <h4>Party &amp; Candidate Votes at Booth #${booth.boothNo} (${activeSheet})</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Candidate / Party</th>
-                <th>Votes</th>
-                <th>Share %</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${sortedCandidates.map(([cand, votes], idx) => {
-                const pct = booth.total ? ((votes / booth.total) * 100).toFixed(2) : '0.00';
-                const color = getPartyColor(cand, idx);
-                return `
-                  <tr>
-                    <td>#${idx + 1}</td>
-                    <td>
-                      <strong style="color:${color};">${cand}</strong>
-                      <div class="progress-bg"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
-                    </td>
-                    <td><strong>${votes.toLocaleString()}</strong></td>
-                    <td>${pct}%</td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-
-        <div>
-          <h4>Booth #${booth.boothNo} Transition Across Elections (2012 → 2017 → 2022)</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Election</th>
-                <th>Booth Winner</th>
-                <th>Winner Votes</th>
-                <th>Margin</th>
-                <th>Grade</th>
-              </tr>
-            </thead>
-            <tbody>${boothHistoryRows}</tbody>
-          </table>
-        </div>
-      </div>
-    `;
-  }
-
-  init();
-</script>
-</body>
-</html>
+        wardBoothSelect.value =
